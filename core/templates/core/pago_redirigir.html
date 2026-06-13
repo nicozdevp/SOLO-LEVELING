@@ -1,0 +1,25 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="text-center mt-5">
+    <h2 class="titulos">Redirigiendo al servicio de pago seguro...</h2>
+    <p class="letra_blanca mt-3">
+        Serás redirigido a <strong>Transbank WebPay Plus</strong> para completar tu pago de forma segura.<br>
+        Por favor, no cierres ni recargues esta página.
+    </p>
+    <div class="spinner-border text-danger mt-4" style="width: 3rem; height: 3rem;" role="status">
+        <span class="visually-hidden">Cargando...</span>
+    </div>
+</div>
+
+<form method="POST" action="{{ url }}" id="forma_pago">
+    <input type="hidden" name="token_ws" value="{{ token }}">
+</form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.getElementById('forma_pago').submit();
+    });
+</script>
+{% endblock content %}
